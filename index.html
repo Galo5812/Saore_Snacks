@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Sa'Ore Snacks | Barras de Snacks para Eventos · Puebla</title>
+    <meta name="description" content="Renta de carritos y barras de snacks para fiestas y eventos en Puebla. Paquetes personalizables.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --pk:#ff00cc; --pk2:#ff4de0; --pk3:#cc0099;
+            --pu:#333399; --pu2:#5555cc;
+            --d1:#090916; --d2:#111126; --d3:#1a1a35;
+            --cr:#fdf5ff; --wh:#ffffff;
+            --g:linear-gradient(135deg,#333399,#ff00cc);
+            --g2:linear-gradient(135deg,#ff00cc,#333399);
+        }
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{font-family:'DM Sans',sans-serif;background:var(--cr);color:var(--d1);overflow-x:hidden}
+        ::-webkit-scrollbar{width:5px}
+        ::-webkit-scrollbar-track{background:var(--d1)}
+        ::-webkit-scrollbar-thumb{background:var(--g);border-radius:3px}
+
+        /* NAV */
+        nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:16px 0;transition:all .4s}
+        nav.s{background:rgba(9,9,22,.97);backdrop-filter:blur(24px);padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05);box-shadow:0 2px 40px rgba(255,0,204,.1)}
+        .nw{max-width:1240px;margin:0 auto;padding:0 2rem;display:flex;justify-content:space-between;align-items:center}
+        .nl a{display:flex;align-items:center}
+        .nl img{height:54px;width:auto;filter:drop-shadow(0 0 14px rgba(255,0,204,.45));transition:transform .3s}
+        .nl img:hover{transform:scale(1.06)}
+        .nm{display:flex;list-style:none;gap:2.4rem;align-items:center}
+        .nm a{color:rgba(255,255,255,.78);text-decoration:none;font-size:.88rem;font-weight:500;letter-spacing:.3px;transition:color .25s;position:relative}
+        .nm a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--g);transition:width .3s;border-radius:2px}
+        .nm a:hover{color:#fff}
+        .nm a:hover::after{width:100%}
+        .ncta{background:var(--g)!important;color:#fff!important;padding:10px 24px;border-radius:50px;font-weight:600!important;box-shadow:0 4px 20px rgba(255,0,204,.35);transition:opacity .25s,transform .25s!important}
+        .ncta::after{display:none!important}
+        .ncta:hover{opacity:.9;transform:translateY(-1px)!important}
+        .hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px}
+        .hbg span{display:block;width:24px;height:2px;background:#fff;border-radius:2px}
+
+        /* MOBILE MENU */
+        .mm{display:none;position:fixed;inset:0;z-index:999;background:rgba(9,9,22,.98);backdrop-filter:blur(20px);flex-direction:column;align-items:center;justify-content:center;gap:2rem}
+        .mm.o{display:flex}
+        .mm a{color:#fff;text-decoration:none;font-family:'Playfair Display',serif;font-size:2rem;font-weight:700}
+        .mmc{position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;color:#fff;font-size:1.6rem;cursor:pointer}
+
+        /* HERO */
+        .hero{min-height:100vh;background:var(--d1);position:relative;display:flex;align-items:center;overflow:hidden}
+        .hbg2{position:absolute;inset:0;background:radial-gradient(ellipse 65% 70% at 80% 45%,rgba(255,0,204,.16),transparent 65%),radial-gradient(ellipse 55% 90% at 5% 65%,rgba(51,51,153,.38),transparent 65%),radial-gradient(ellipse 40% 40% at 50% 100%,rgba(255,0,204,.06),transparent 60%)}
+        .hd{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:36px 36px}
+        .hr{position:absolute;border-radius:50%;border:1px solid rgba(255,0,204,.09);pointer-events:none}
+        .hr1{width:700px;height:700px;top:-200px;right:-200px;animation:sp1 22s linear infinite}
+        .hr2{width:450px;height:450px;bottom:-150px;left:-120px;border-color:rgba(51,51,153,.15);animation:sp2 16s linear infinite}
+        .hr3{width:260px;height:260px;top:38%;right:24%;border-color:rgba(255,0,204,.05);animation:sp1 11s linear infinite reverse}
+        @keyframes sp1{to{transform:rotate(360deg)}}
+        @keyframes sp2{to{transform:rotate(-360deg)}}
+
+        .hi{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:0 2rem;padding-top:120px;display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+
+        /* hero left */
+        .hpill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,0,204,.1);border:1px solid rgba(255,0,204,.25);color:var(--pk2);padding:7px 16px;border-radius:50px;font-size:.76rem;font-weight:600;letter-spacing:1.3px;text-transform:uppercase;margin-bottom:1.8rem;animation:fu .7s ease forwards;opacity:0}
+        .hpill::before{content:'';width:7px;height:7px;background:var(--pk);border-radius:50%;box-shadow:0 0 8px var(--pk);animation:bk 2s ease-in-out infinite}
+        @keyframes bk{0%,100%{opacity:1}50%{opacity:.2}}
+        .hero h1{font-family:'Playfair Display',serif;font-size:clamp(3.2rem,7vw,6.5rem);font-weight:900;color:#fff;line-height:.93;letter-spacing:-2px;animation:fu .7s ease .15s forwards;opacity:0}
+        .hero h1 em{font-style:italic;background:var(--g);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block}
+        .hdesc{margin-top:1.5rem;max-width:460px;color:rgba(255,255,255,.55);font-size:1rem;line-height:1.78;font-weight:300;animation:fu .7s ease .3s forwards;opacity:0}
+        .hbtns{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.4rem;animation:fu .7s ease .45s forwards;opacity:0}
+        .bg{display:inline-flex;align-items:center;gap:10px;background:var(--g);color:#fff;padding:14px 28px;border-radius:50px;font-size:.93rem;font-weight:600;text-decoration:none;transition:all .3s;box-shadow:0 8px 28px rgba(255,0,204,.38)}
+        .bg:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(255,0,204,.5)}
+        .bgh{display:inline-flex;align-items:center;gap:10px;background:transparent;color:#fff;padding:14px 28px;border-radius:50px;font-size:.93rem;font-weight:600;text-decoration:none;border:1px solid rgba(255,255,255,.22);transition:all .3s}
+        .bgh:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.45);transform:translateY(-3px)}
+
+        /* hero right: logo showcase */
+        .hright{display:flex;align-items:center;justify-content:center;animation:fl 1s ease .5s forwards;opacity:0}
+        @keyframes fl{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+        .lshowcase{position:relative;width:400px;height:400px;display:flex;align-items:center;justify-content:center}
+        .lglow{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(255,0,204,.2) 0%,rgba(51,51,153,.14) 45%,transparent 70%);animation:gp 3.5s ease-in-out infinite}
+        @keyframes gp{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.09)}}
+        .lring1{position:absolute;inset:15px;border-radius:50%;border:1px dashed rgba(255,0,204,.22);animation:sp1 28s linear infinite}
+        .lring2{position:absolute;inset:50px;border-radius:50%;border:1px dashed rgba(51,51,153,.28);animation:sp2 20s linear infinite}
+        .lshowcase .logo-hero{width:290px;height:auto;position:relative;z-index:2;filter:drop-shadow(0 0 32px rgba(255,0,204,.45)) drop-shadow(0 0 70px rgba(51,51,153,.3));animation:lf 4s ease-in-out infinite}
+        @keyframes lf{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+        .chip{position:absolute;background:rgba(255,255,255,.07);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:.5rem 1rem;font-size:.76rem;font-weight:600;color:rgba(255,255,255,.88);white-space:nowrap;z-index:3}
+        .c1{top:7%;right:-2%;animation:cf1 5s ease-in-out infinite}
+        .c2{bottom:10%;left:-6%;animation:cf2 6.5s ease-in-out infinite}
+        .c3{top:44%;right:-10%;animation:cf1 4.5s ease-in-out infinite reverse}
+        @keyframes cf1{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+        @keyframes cf2{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+
+        .hscroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,.3);font-size:.68rem;letter-spacing:1.5px;text-transform:uppercase;animation:fu 1s ease 1.2s forwards;opacity:0}
+        .sb{width:1px;height:44px;background:linear-gradient(to bottom,rgba(255,0,204,.65),transparent);animation:sbl 2.2s ease-in-out infinite}
+        @keyframes sbl{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+        @keyframes fu{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+        /* STATS */
+        .stats{background:var(--d2);border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05);padding:2.8rem 0}
+        .sg{max-width:1240px;margin:0 auto;padding:0 2rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+        .si{text-align:center;padding:1rem}
+        .sn{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:900;background:var(--g);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+        .sl{color:rgba(255,255,255,.38);font-size:.8rem;font-weight:500;margin-top:.4rem}
+
+        /* SECTIONS */
+        .sec{padding:7rem 0}
+        .wr{max-width:1240px;margin:0 auto;padding:0 2rem}
+        .ey{display:inline-block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:2.5px;color:var(--pk);margin-bottom:.9rem}
+        .sh{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,4.5vw,3.3rem);font-weight:900;line-height:1.08;letter-spacing:-.8px}
+        .sh .g{background:var(--g);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .sp{color:#6b6b80;font-size:1rem;line-height:1.78;margin-top:.9rem}
+
+        /* WHY */
+        .why-bg{background:var(--cr)}
+        .wg{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+        .wv{position:relative}
+        .wcard{border-radius:28px;overflow:hidden;height:440px;position:relative;background:var(--d3)}
+        .wcard-g{position:absolute;inset:0;background:var(--g);opacity:.1}
+        .wcard-c{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:2.5rem;z-index:1}
+        .wcard-logo{position:absolute;top:50%;left:50%;transform:translate(-50%,-55%);width:190px;height:auto;z-index:2;opacity:.97;filter:drop-shadow(0 0 28px rgba(255,0,204,.5));animation:lf 4s ease-in-out infinite}
+        .wcard-c h3{font-family:'Playfair Display',serif;font-size:1.7rem;color:#fff;font-weight:700}
+        .wcard-c p{color:rgba(255,255,255,.45);margin-top:.4rem;font-size:.9rem}
+        .wbadge{position:absolute;top:-18px;right:-18px;background:#fff;border-radius:18px;padding:1rem 1.4rem;box-shadow:0 18px 50px rgba(0,0,0,.1);display:flex;align-items:center;gap:11px}
+        .wbadge .wbi{width:44px;height:44px;border-radius:12px;background:var(--g);display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0}
+        .wbadge strong{display:block;font-size:.9rem;color:var(--d1)}
+        .wbadge span{font-size:.76rem;color:#999}
+        .wfl{display:flex;flex-direction:column;gap:1.2rem;margin-top:2.8rem}
+        .wfi{display:flex;gap:1.1rem;align-items:flex-start;padding:1.4rem 1.5rem;background:#fff;border-radius:18px;border:1px solid rgba(0,0,0,.055);transition:all .3s}
+        .wfi:hover{box-shadow:0 10px 40px rgba(255,0,204,.09);border-color:rgba(255,0,204,.18);transform:translateX(6px)}
+        .wfii{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,rgba(255,0,204,.1),rgba(51,51,153,.1));display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0}
+        .wfit h4{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;margin-bottom:.25rem}
+        .wfit p{font-size:.87rem;color:#7a7a90;line-height:1.6}
+
+        /* PORTFOLIO */
+        .port-bg{background:var(--d1);position:relative;overflow:hidden}
+        .port-bg::before{content:'';position:absolute;top:-20%;right:-8%;width:600px;height:600px;background:radial-gradient(circle,rgba(255,0,204,.06),transparent 70%);pointer-events:none}
+        .port-bg::after{content:'';position:absolute;bottom:-20%;left:-8%;width:500px;height:500px;background:radial-gradient(circle,rgba(51,51,153,.08),transparent 70%);pointer-events:none}
+
+        /* filter tabs */
+        .ftabs{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:3rem;justify-content:center}
+        .ftab{padding:8px 20px;border-radius:50px;border:1px solid rgba(255,255,255,.12);background:transparent;color:rgba(255,255,255,.55);font-size:.82rem;font-weight:600;cursor:pointer;transition:all .25s;font-family:'DM Sans',sans-serif}
+        .ftab:hover{border-color:rgba(255,0,204,.4);color:var(--pk2)}
+        .ftab.active{background:var(--g);border-color:transparent;color:#fff;box-shadow:0 4px 20px rgba(255,0,204,.35)}
+
+        /* masonry grid */
+        .pgrid{columns:3;column-gap:1.2rem;margin-top:2.5rem;position:relative;z-index:1}
+        .pcard{break-inside:avoid;margin-bottom:1.2rem;border-radius:20px;overflow:hidden;position:relative;cursor:pointer;transition:transform .3s;display:block}
+        .pcard:hover{transform:scale(1.02)}
+        .pcard.tall .pph{height:360px}
+        .pcard.med .pph{height:240px}
+        .pcard.sm .pph{height:180px}
+        .pph{width:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.8rem;padding:2rem;position:relative;overflow:hidden}
+        /* shimmer */
+        .pph::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.03) 0%,rgba(255,255,255,.08) 50%,rgba(255,255,255,.03) 100%);background-size:200% 200%;animation:shim 4s ease-in-out infinite}
+        @keyframes shim{0%{background-position:200% 200%}100%{background-position:-200% -200%}}
+        .pph .pe{font-size:3rem;position:relative;z-index:1}
+        .pph .pl{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:rgba(255,255,255,.9);text-align:center;position:relative;z-index:1}
+        .pph .ps{font-size:.78rem;color:rgba(255,255,255,.45);text-align:center;position:relative;z-index:1;margin-top:.2rem}
+        .poverlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(9,9,22,.9) 0%,rgba(9,9,22,.2) 60%,transparent 100%);opacity:0;transition:opacity .3s}
+        .pcard:hover .poverlay{opacity:1}
+        .pinfo{position:absolute;bottom:1.2rem;left:1.2rem;right:1.2rem;transform:translateY(8px);opacity:0;transition:all .3s}
+        .pcard:hover .pinfo{transform:translateY(0);opacity:1}
+        .pinfo h4{font-family:'Playfair Display',serif;font-size:.95rem;color:#fff;font-weight:700}
+        .pinfo p{font-size:.75rem;color:rgba(255,255,255,.6);margin-top:.2rem}
+        .ptag{position:absolute;top:.9rem;left:.9rem;background:var(--g);color:#fff;border-radius:20px;padding:3px 11px;font-size:.67rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;z-index:2}
+
+        /* placeholder bg colors */
+        .g1{background:linear-gradient(135deg,#2d1b4e,#6b21a8)}
+        .g2{background:linear-gradient(135deg,#1e3a5f,#2563eb)}
+        .g3{background:linear-gradient(135deg,#4a1942,#c026d3)}
+        .g4{background:linear-gradient(135deg,#1a3a2a,#16a34a)}
+        .g5{background:linear-gradient(135deg,#4a2000,#ea580c)}
+        .g6{background:linear-gradient(135deg,#3b0764,#9333ea)}
+        .g7{background:linear-gradient(135deg,#1a0533,#7e22ce)}
+        .g8{background:linear-gradient(135deg,#0f172a,#1d4ed8)}
+        .g9{background:linear-gradient(135deg,#0d3320,#15803d)}
+
+        /* "add your photo" label */
+        .add-photo-hint{background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.25);border-radius:10px;padding:.4rem .9rem;font-size:.7rem;color:rgba(255,255,255,.45);font-weight:500;position:relative;z-index:2}
+
+        /* RESEÑAS + REDES */
+        .reviews-sec{background:var(--d2);position:relative}
+        .reviews-layout{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:3.5rem;align-items:start}
+
+        /* review cards */
+        .rev-stack{display:flex;flex-direction:column;gap:1.2rem}
+        .rcard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:1.8rem;transition:all .3s;position:relative;overflow:hidden}
+        .rcard::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--g)}
+        .rcard:hover{border-color:rgba(255,0,204,.22);box-shadow:0 12px 40px rgba(255,0,204,.08)}
+        .rcard.hl{background:var(--g);border-color:transparent}
+        .rcard.hl::before{display:none}
+        .rstar{color:#fbbf24;font-size:.85rem;letter-spacing:2px;margin-bottom:.7rem}
+        .rtxt{font-size:.95rem;line-height:1.72;color:rgba(255,255,255,.75);font-style:italic;margin-bottom:1.2rem}
+        .rcard.hl .rtxt{color:rgba(255,255,255,.92)}
+        .rauth{display:flex;align-items:center;gap:10px}
+        .rav{width:38px;height:38px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.88rem;flex-shrink:0}
+        .rcard.hl .rav{background:rgba(255,255,255,.2)}
+        .rname{font-weight:700;font-size:.88rem;color:rgba(255,255,255,.9)}
+        .rrole{font-size:.75rem;color:rgba(255,255,255,.38);margin-top:1px}
+        .rq{font-size:2.5rem;line-height:1;margin-bottom:.7rem}
+        .rcard:not(.hl) .rq{background:var(--g);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .rcard.hl .rq{color:rgba(255,255,255,.4)}
+
+        /* social embed panel */
+        .soc-panel{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:24px;overflow:hidden}
+        .soc-tabs{display:flex;border-bottom:1px solid rgba(255,255,255,.07)}
+        .stab{flex:1;padding:1rem;background:none;border:none;color:rgba(255,255,255,.5);font-size:.82rem;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:all .25s;font-family:'DM Sans',sans-serif;border-bottom:2px solid transparent}
+        .stab:hover{color:rgba(255,255,255,.85)}
+        .stab.on{color:#fff;border-bottom-color:var(--pk)}
+        .stab.on .stab-ig{color:#dc2743}
+        .stab.on .stab-tt{color:#69c9d0}
+        .stab-ig{color:#dc2743;font-size:1rem}
+        .stab-tt{color:#69c9d0;font-size:1rem}
+        .spanel{display:none;padding:1.5rem}
+        .spanel.on{display:block}
+        .reel-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+        .reel{border-radius:14px;overflow:hidden;aspect-ratio:9/16;position:relative;background:var(--d3);cursor:pointer;transition:transform .3s}
+        .reel:hover{transform:scale(1.03)}
+        .reel-ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem}
+        .reel-ph .ri{font-size:2.5rem}
+        .reel-ph .rl{font-size:.72rem;color:rgba(255,255,255,.5);text-align:center;padding:0 .5rem}
+        .reel-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;background:rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.9rem;backdrop-filter:blur(4px);transition:all .3s}
+        .reel:hover .reel-play{background:var(--pk);transform:translate(-50%,-50%) scale(1.1)}
+        .soc-cta{padding:1.2rem 1.5rem;border-top:1px solid rgba(255,255,255,.07);text-align:center}
+        .soc-cta a{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600;text-decoration:none;padding:10px 22px;border-radius:50px;transition:all .3s}
+        .soc-cta a.ig-btn{background:linear-gradient(45deg,#f09433,#dc2743,#bc1888);color:#fff;box-shadow:0 4px 16px rgba(220,39,67,.3)}
+        .soc-cta a.tt-btn{background:#000;color:#69c9d0;border:1px solid #69c9d0}
+        .soc-cta a:hover{transform:translateY(-2px)}
+        .ig-feed-hint{padding:1.5rem;text-align:center}
+        .ig-feed-hint p{color:rgba(255,255,255,.4);font-size:.82rem;margin-bottom:1rem}
+        .ig-preview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+        .ig-prev{border-radius:10px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:1.6rem;transition:transform .3s;cursor:pointer}
+        .ig-prev:hover{transform:scale(1.05)}
+
+        /* PAQUETES */
+        .pkg-bg{background:var(--cr)}
+        .pgg{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:4rem}
+        .pk{border-radius:26px;padding:2.4rem;background:#fff;border:1px solid rgba(0,0,0,.065);transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden}
+        .pk:hover{transform:translateY(-8px);box-shadow:0 24px 60px rgba(255,0,204,.1)}
+        .pk.hot{background:var(--g);border-color:transparent;box-shadow:0 28px 70px rgba(255,0,204,.28)}
+        .pk.hot:hover{box-shadow:0 38px 90px rgba(255,0,204,.4)}
+        .pkb{display:inline-block;font-size:.67rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:5px 12px;border-radius:20px;margin-bottom:1.4rem;background:rgba(255,0,204,.1);color:var(--pu)}
+        .pk.hot .pkb{background:rgba(255,255,255,.22);color:#fff}
+        .pke{font-size:2.8rem;display:block;margin-bottom:.9rem}
+        .pkn{font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:700;color:var(--d1);margin-bottom:.4rem}
+        .pk.hot .pkn{color:#fff}
+        .pkp{font-family:'Playfair Display',serif;font-size:2.6rem;font-weight:900;color:var(--d1);margin-bottom:1.4rem;line-height:1}
+        .pk.hot .pkp{color:#fff}
+        .pkp sup{font-size:1.2rem;vertical-align:top;margin-top:8px;display:inline-block}
+        .pkp small{font-size:.9rem;font-weight:400;opacity:.65}
+        .pkd{height:1px;background:rgba(0,0,0,.07);margin:1.4rem 0}
+        .pk.hot .pkd{background:rgba(255,255,255,.2)}
+        .pkl{list-style:none;display:flex;flex-direction:column;gap:.7rem;margin-bottom:1.8rem}
+        .pkl li{display:flex;align-items:center;gap:9px;font-size:.9rem;color:#5a5a70}
+        .pk.hot .pkl li{color:rgba(255,255,255,.82)}
+        .pkl li::before{content:'✓';width:20px;height:20px;border-radius:50%;background:rgba(255,0,204,.1);color:var(--pk);font-size:.72rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+        .pk.hot .pkl li::before{background:rgba(255,255,255,.2);color:#fff}
+        .pkbtn{display:block;text-align:center;padding:14px;border-radius:50px;font-weight:700;font-size:.92rem;text-decoration:none;transition:all .3s}
+        .pk:not(.hot) .pkbtn{background:linear-gradient(135deg,rgba(255,0,204,.08),rgba(51,51,153,.08));color:var(--pu);border:1px solid rgba(255,0,204,.2)}
+        .pk:not(.hot) .pkbtn:hover{background:var(--g);color:#fff;border-color:transparent}
+        .pk.hot .pkbtn{background:#fff;color:var(--pk3)}
+        .pk.hot .pkbtn:hover{opacity:.92;transform:scale(1.02)}
+
+        /* CTA */
+        .cta-sec{background:var(--d1);position:relative;overflow:hidden}
+        .cta-sec::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 80% at 50% 50%,rgba(255,0,204,.07),transparent 70%)}
+        .ctai{position:relative;z-index:1;text-align:center;max-width:720px;margin:0 auto}
+        .ctai .sh{color:#fff}
+        .ctabtns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2.5rem}
+        .bwa{display:inline-flex;align-items:center;gap:10px;background:#25d366;color:#fff;padding:15px 30px;border-radius:50px;font-size:.95rem;font-weight:700;text-decoration:none;box-shadow:0 8px 28px rgba(37,211,102,.38);transition:all .3s}
+        .bwa:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(37,211,102,.48)}
+        .big{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;padding:15px 30px;border-radius:50px;font-size:.95rem;font-weight:700;text-decoration:none;box-shadow:0 8px 28px rgba(220,39,67,.28);transition:all .3s}
+        .big:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(220,39,67,.4)}
+
+        /* FOOTER */
+        footer{background:#05050f;padding:4rem 0 2rem;border-top:1px solid rgba(255,255,255,.04)}
+        .fg{max-width:1240px;margin:0 auto;padding:0 2rem;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:3rem;padding-bottom:2.5rem;border-bottom:1px solid rgba(255,255,255,.05)}
+        .fb img{height:64px;margin-bottom:1rem;filter:drop-shadow(0 0 12px rgba(255,0,204,.3))}
+        .fb p{color:rgba(255,255,255,.3);font-size:.84rem;line-height:1.75;max-width:250px}
+        .fsl{display:flex;gap:.7rem;margin-top:1.4rem}
+        .fsl a{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.45);text-decoration:none;font-size:.88rem;transition:all .3s}
+        .fsl a:hover{transform:translateY(-2px)}
+        .fsl a.ig:hover{background:linear-gradient(45deg,#f09433,#dc2743,#bc1888);border-color:transparent;color:#fff}
+        .fsl a.wa:hover{background:#25d366;border-color:transparent;color:#fff}
+        .fsl a.tt:hover{background:#000;border-color:#69c9d0;color:#69c9d0}
+        .fc h5{font-family:'Playfair Display',serif;color:#fff;font-size:1rem;font-weight:700;margin-bottom:1.2rem}
+        .fc a{display:block;color:rgba(255,255,255,.35);text-decoration:none;font-size:.85rem;margin-bottom:.6rem;transition:color .25s}
+        .fc a:hover{color:var(--pk2)}
+        .fbot{max-width:1240px;margin:0 auto;padding:1.5rem 2rem 0;text-align:center}
+        .fbot p{color:rgba(255,255,255,.16);font-size:.78rem}
+
+        /* WA FAB */
+        .wafab{position:fixed;bottom:1.8rem;right:1.8rem;z-index:900;width:54px;height:54px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.45rem;box-shadow:0 6px 24px rgba(37,211,102,.5);text-decoration:none;transition:all .3s}
+        .wafab:hover{transform:scale(1.1)}
+
+        /* ANIM */
+        [data-a]{opacity:0;transition:opacity .7s ease,transform .7s ease}
+        [data-a="up"]{transform:translateY(36px)}
+        [data-a="left"]{transform:translateX(-36px)}
+        [data-a="right"]{transform:translateX(36px)}
+        [data-a].vis{opacity:1;transform:none}
+
+        /* RESPONSIVE */
+        @media(max-width:1024px){
+            .hi{grid-template-columns:1fr;gap:2.5rem;padding-top:130px}
+            .hright{display:none}
+            .wg{grid-template-columns:1fr;gap:2.5rem}
+            .pgrid{columns:2}
+            .reviews-layout{grid-template-columns:1fr}
+            .fg{grid-template-columns:1fr 1fr}
+        }
+        @media(max-width:768px){
+            .nm{display:none}
+            .hbg{display:flex}
+            .hero h1{font-size:clamp(2.8rem,12vw,5rem)}
+            .sg{grid-template-columns:repeat(2,1fr)}
+            .pgg{grid-template-columns:1fr;max-width:400px;margin-left:auto;margin-right:auto}
+            .pgrid{columns:2;column-gap:.7rem}
+            .sec{padding:4.5rem 0}
+            .fg{grid-template-columns:1fr;gap:2rem}
+            .reel-grid{grid-template-columns:1fr 1fr}
+        }
+        @media(max-width:480px){
+            .pgrid{columns:1}
+            .reel-grid{grid-template-columns:1fr}
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+    <div class="nw">
+        <div class="nl"><a href="index.html"><img src="logo.png" alt="Sa'Ore Snacks"></a></div>
+        <ul class="nm">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="paquetes.html">Paquetes</a></li>
+            <li><a href="#portfolio">Portafolio</a></li>
+            <li><a href="contact.html">Contacto</a></li>
+            <li><a href="https://wa.me/522216077468?text=Hola!%20Quiero%20cotizar%20un%20evento%20con%20Sa'Ore%20Snacks%20🎉" target="_blank" class="ncta"><i class="fab fa-whatsapp"></i> Cotizar</a></li>
+        </ul>
+        <div class="hbg" id="hbg"><span></span><span></span><span></span></div>
+    </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mm" id="mm">
+    <button class="mmc" id="mmc"><i class="fas fa-times"></i></button>
+    <a href="index.html">Inicio</a>
+    <a href="paquetes.html">Paquetes</a>
+    <a href="#portfolio" id="portLink">Portafolio</a>
+    <a href="contact.html">Contacto</a>
+    <a href="https://wa.me/522216077468" target="_blank" style="background:var(--g);padding:.7rem 2.2rem;border-radius:50px;font-size:1.1rem">Cotizar</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hbg2"></div><div class="hd"></div>
+    <div class="hr hr1"></div><div class="hr hr2"></div><div class="hr hr3"></div>
+
+    <div class="hi">
+        <!-- Left -->
+        <div>
+            <div class="hpill">✨ Eventos únicos · Puebla, México</div>
+            <h1>Barras de<br><em>Snacks</em><br>para eventos</h1>
+            <p class="hdesc">Llevamos dulces, botanas y carritos de snacks a tus fiestas, cumpleaños y eventos empresariales. Cada barra, una experiencia única.</p>
+            <div class="hbtns">
+                <a href="paquetes.html" class="bg"><i class="fas fa-star"></i> Ver paquetes</a>
+                <a href="#portfolio" class="bgh"><i class="fas fa-images"></i> Ver portafolio</a>
+            </div>
+        </div>
+        <!-- Right: logo showcase -->
+        <div class="hright">
+            <div class="lshowcase">
+                <div class="lglow"></div>
+                <div class="lring1"></div>
+                <div class="lring2"></div>
+                <img src="logo.png" alt="Sa'Ore Snacks" class="logo-hero">
+                <div class="chip c1">🎂 Cumpleaños</div>
+                <div class="chip c2">🍿 Botanas Gourmet</div>
+                <div class="chip c3">🎉 XV Años</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="hscroll"><div class="sb"></div>scroll</div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+    <div class="sg">
+        <div class="si" data-a="up"><div class="sn">+200</div><div class="sl">Eventos realizados</div></div>
+        <div class="si" data-a="up" data-delay="80"><div class="sn">3</div><div class="sl">Paquetes disponibles</div></div>
+        <div class="si" data-a="up" data-delay="160"><div class="sn">100%</div><div class="sl">Clientes satisfechos</div></div>
+        <div class="si" data-a="up" data-delay="240"><div class="sn">5★</div><div class="sl">Calificación promedio</div></div>
+    </div>
+</div>
+
+<!-- WHY -->
+<section class="sec why-bg">
+    <div class="wr">
+        <div class="wg">
+            <div class="wv" data-a="left">
+                <div class="wcard">
+                    <div class="wcard-g"></div>
+                    <img class="wcard-logo" src="logo.png" alt="Sa'Ore">
+                    <div class="wcard-c">
+                        <h3>Tu evento, tu estilo</h3>
+                        <p>Personalizamos cada barra para reflejar tu visión</p>
+                    </div>
+                </div>
+                <div class="wbadge">
+                    <div class="wbi">🎯</div>
+                    <div><strong>100% personalizable</strong><span>Adapta tu paquete</span></div>
+                </div>
+            </div>
+            <div data-a="right">
+                <span class="ey">¿Por qué Sa'Ore?</span>
+                <h2 class="sh">Hacemos que tu <span class="g">evento brille</span></h2>
+                <p class="sp">Somos el equipo que transforma cualquier reunión en una experiencia que tus invitados recordarán para siempre.</p>
+                <div class="wfl">
+                    <div class="wfi"><div class="wfii">🎨</div><div class="wfit"><h4>Diseños Temáticos</h4><p>Decoramos la barra al tema que elijas, desde XV Años hasta eventos corporativos.</p></div></div>
+                    <div class="wfi"><div class="wfii">⚙️</div><div class="wfit"><h4>Paquetes Personalizados</h4><p>Elige tu paquete base y agrega los extras que más te gusten.</p></div></div>
+                    <div class="wfi"><div class="wfii">⏰</div><div class="wfit"><h4>Atención Puntual</h4><p>Llegamos a tiempo, listos para atenderte. Tu evento es nuestra prioridad.</p></div></div>
+                    <div class="wfi"><div class="wfii">📲</div><div class="wfit"><h4>Cotización Instantánea</h4><p>Escríbenos por WhatsApp y recibe tu cotización personalizada al momento.</p></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="sec port-bg" id="portfolio">
+    <div class="wr">
+        <div style="text-align:center" data-a="up">
+            <span class="ey">Nuestro trabajo</span>
+            <h2 class="sh" style="color:#fff">Portafolio de <span class="g">eventos</span></h2>
+            <p class="sp" style="max-width:520px;margin:1rem auto 0">Cada evento es único. Mira algunas de las barras y carritos que hemos llevado a fiestas y reuniones en Puebla. <em style="color:rgba(255,255,255,.3);font-style:normal;font-size:.88rem">(Reemplaza las tarjetas con tus fotos reales)</em></p>
+        </div>
+
+        <!-- Filter tabs -->
+        <div class="ftabs" data-a="up" data-delay="80">
+            <button class="ftab active" data-filter="all">✨ Todos</button>
+            <button class="ftab" data-filter="cumple">🎂 Cumpleaños</button>
+            <button class="ftab" data-filter="xv">💜 XV Años</button>
+            <button class="ftab" data-filter="empresa">🏢 Empresarial</button>
+            <button class="ftab" data-filter="boda">💐 Bodas</button>
+            <button class="ftab" data-filter="grad">🎓 Graduaciones</button>
+        </div>
+
+        <!-- Masonry grid -->
+        <div class="pgrid" id="pgrid" data-a="up" data-delay="150">
+
+            <div class="pcard tall" data-cat="cumple">
+                <div class="pph g1">
+                    <span class="pe">🎂</span>
+                    <p class="pl">Cumpleaños Rosa</p>
+                    <p class="ps">Barra temática completa</p>
+                    <span class="add-photo-hint">📸 Tu foto aquí</span>
+                </div>
+                <span class="ptag">Cumpleaños</span>
+                <div class="poverlay"></div>
+                <div class="pinfo"><h4>Fiesta Rosa · 2024</h4><p>Barra + dulces + decoración</p></div>
+            </div>
+
+            <div class="pcard med" data-cat="empresa">
+                <div class="pph g2">
+                    <span class="pe">🏢</span>
+                    <p class="pl">Evento Corporativo</p>
+                    <p class="ps">Snack Bar con branding</p>
+                    <span class="add-photo-hint">📸 Tu foto aquí</span>
+                </div>
+                <span class="ptag">Empresarial</span>
+                <div class="poverlay"></div>
+                <div class="pinfo"><h4>Evento Corporativo · 2024</h4><p>Botanas gourmet + branding</p></div>
+            </div>
+
+            <div class="pcard sm" data-cat="grad">
+                <div class="pph g5">
+                    <span class="pe">🎓</span>
+                    <p class="pl">Graduación</p>
+                    <p class="ps">Carrito de dulces</p>
+                    <span class="add-photo-hint">📸 Tu foto aquí</span>
+                </div>
+                <span class="ptag">Graduación</span>
+                <div class="poverlay"></div>
+                <div class="pinfo"><h4>Graduación 2024</h4><p>Carrito especial</p></div>
+            </div>
+
+            <div class="pcard med" data-cat="xv">
+                <div class="pph g3">
+                    <span class="pe">💜</span>
+                    <p class="pl">XV Años Morado</p>
+                    <p class="ps">Decoración temática completa</p>
+                    <span class="add-photo-hint">📸 Tu foto aquí</span>
+                </div>
+                <span class="ptag">XV Años</span>
+                <div class="poverlay"></div>
+                <div class="pinfo"><h4>XV Años · Morado</h4><p>Decoración + dulces temáticos</p></div>
+            </div>
+
+            <div class="pcard tall" data-cat="boda">
+                <div class="pph g4">
+                    <span class="pe">💐</span>
+                    <p class="pl">Boda Jardín</p>
+                    <p class="ps">Barra elegante exterior</p>
+                    <span class="add-photo-hint">📸 Tu foto aquí</span>
+                </div>
+                <span class="ptag">Boda</span>
+                <div class="poverlay"></div>
+                <div class="pinfo"><h4>Boda · Exterior</h4><p>Snacks gourmet + bebidas</p></div>
+            </div>
+
+            <div class="pcard sm" data-cat="cumple">
+                <div class="pph g6">
+                    <span class="pe">🎉</span>
+                    <p class="pl">Cumpleaños Morado</p>
+                    <p class="ps">Palomitas + dulces</p>
+                    <span class="add-photo-hint">📸 Tu foto aquí</span>
+                </div>
+                <span class="ptag">Cumpleaños</span>
+                <div class="poverlay"></div>
+                <div class="pinfo"><h4>Cumpleaños · Morado</h4><p>Palomitas + carrito dulces</p></div>
+            </div>
+
+            <div class="pcard sm" data-cat="empresa">
+                <div class="pph g8">
+                    <span class="pe">🌭</span>
+                    <p class="pl">Snack Bar Azul</p>
+                    <p class="ps">Hot dogs + bebidas</p>
+                    <span class="add-photo-hint">📸 Tu foto aquí</span>
+                </div>
+                <span class="ptag">Empresarial</span>
+                <div class="poverlay"></div>
+                <div class="pinfo"><h4>Snack Bar Corporativo</h4><p>Hot dogs + refrescos</p></div>
+            </div>
+
+            <div class="pcard med" data-cat="xv">
+                <div class="pph g7">
+                    <span class="pe">👑</span>
+                    <p class="pl">XV Años Lila</p>
+                    <p class="ps">Cupcakes + dulces</p>
+                    <span class="add-photo-hint">📸 Tu foto aquí</span>
+                </div>
+                <span class="ptag">XV Años</span>
+                <div class="poverlay"></div>
+                <div class="pinfo"><h4>XV Años · Lila</h4><p>Mesa cupcakes + carrito</p></div>
+            </div>
+
+            <div class="pcard sm" data-cat="grad">
+                <div class="pph g9">
+                    <span class="pe">🍿</span>
+                    <p class="pl">Palomitas Verde</p>
+                    <p class="ps">Palomitas saborizadas</p>
+                    <span class="add-photo-hint">📸 Tu foto aquí</span>
+                </div>
+                <span class="ptag">Graduación</span>
+                <div class="poverlay"></div>
+                <div class="pinfo"><h4>Graduación · Verde</h4><p>Palomitas + chicharrones</p></div>
+            </div>
+
+        </div>
+
+        <!-- Ver más -->
+        <div style="text-align:center;margin-top:2.5rem" data-a="up" data-delay="200">
+            <a href="https://www.instagram.com/saore6/" target="_blank" class="big" style="display:inline-flex">
+                <i class="fab fa-instagram"></i> Ver más en @saore6
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- RESEÑAS + REDES -->
+<section class="sec reviews-sec" id="resenas">
+    <div class="wr">
+        <div data-a="up">
+            <span class="ey">Lo que dicen & nos siguen</span>
+            <h2 class="sh" style="color:#fff">Reseñas y <span class="g">redes sociales</span></h2>
+        </div>
+
+        <div class="reviews-layout">
+            <!-- Reseñas -->
+            <div class="rev-stack" data-a="left">
+                <div class="rcard hl">
+                    <div class="rq">"</div>
+                    <div class="rstar">★★★★★</div>
+                    <p class="rtxt">El carrito de Sa'Ore hizo de nuestra fiesta un éxito total. Todos amaron los snacks y la decoración quedó increíble. ¡Los contratamos de nuevo seguro!</p>
+                    <div class="rauth">
+                        <div class="rav" style="background:rgba(255,255,255,.2)">ML</div>
+                        <div><div class="rname">María López</div><div class="rrole">Fiesta de cumpleaños · Puebla</div></div>
+                    </div>
+                </div>
+                <div class="rcard">
+                    <div class="rq">"</div>
+                    <div class="rstar">★★★★★</div>
+                    <p class="rtxt">Muy puntuales y profesionales. La presentación de la barra quedó espectacular. ¡Totalmente recomendados para cualquier evento!</p>
+                    <div class="rauth">
+                        <div class="rav">LM</div>
+                        <div><div class="rname">Luis Martínez</div><div class="rrole">Evento Empresarial · Puebla</div></div>
+                    </div>
+                </div>
+                <div class="rcard">
+                    <div class="rq">"</div>
+                    <div class="rstar">★★★★★</div>
+                    <p class="rtxt">Contratamos Sa'Ore para los XV de mi hija y quedamos encantados. Servicio impecable, snacks deliciosos y precio muy accesible.</p>
+                    <div class="rauth">
+                        <div class="rav">AG</div>
+                        <div><div class="rname">Ana García</div><div class="rrole">XV Años · Puebla</div></div>
+                    </div>
+                </div>
+                <!-- Google rating badge -->
+                <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:1.2rem 1.5rem;display:flex;align-items:center;gap:1rem;margin-top:.5rem">
+                    <div style="font-size:2rem">⭐</div>
+                    <div>
+                        <div style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;background:var(--g);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">5.0</div>
+                        <div style="font-size:.78rem;color:rgba(255,255,255,.4)">Calificación promedio · +200 eventos</div>
+                    </div>
+                    <div style="margin-left:auto;text-align:right">
+                        <div style="color:#fbbf24;font-size:1.1rem;letter-spacing:2px">★★★★★</div>
+                        <div style="font-size:.72rem;color:rgba(255,255,255,.3);margin-top:2px">Clientes satisfechos</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Social Panel -->
+            <div class="soc-panel" data-a="right">
+                <div class="soc-tabs">
+                    <button class="stab on" data-tab="ig"><i class="fab fa-instagram stab-ig"></i> Instagram</button>
+                    <button class="stab" data-tab="tt"><i class="fab fa-tiktok stab-tt"></i> TikTok</button>
+                </div>
+
+                <!-- Instagram panel -->
+                <div class="spanel on" id="tab-ig">
+                    <div class="ig-feed-hint">
+                        <p>Síguenos en Instagram para ver nuestros eventos más recientes</p>
+                        <div class="ig-preview-grid">
+                            <div class="ig-prev g1"><span>🎂</span></div>
+                            <div class="ig-prev g3"><span>💜</span></div>
+                            <div class="ig-prev g2"><span>🏢</span></div>
+                            <div class="ig-prev g6"><span>🎉</span></div>
+                            <div class="ig-prev g5"><span>🎓</span></div>
+                            <div class="ig-prev g4"><span>💐</span></div>
+                        </div>
+                    </div>
+                    <div class="soc-cta">
+                        <a href="https://www.instagram.com/saore6/" target="_blank" class="ig-btn">
+                            <i class="fab fa-instagram"></i> Seguir @saore6
+                        </a>
+                    </div>
+                </div>
+
+                <!-- TikTok panel -->
+                <div class="spanel" id="tab-tt">
+                    <div class="reel-grid">
+                        <div class="reel">
+                            <div class="reel-ph g1">
+                                <span class="ri">🎂</span>
+                                <p class="rl">Reel Cumpleaños<br><span style="color:rgba(255,255,255,.35)">Tu video aquí</span></p>
+                            </div>
+                            <div class="reel-play"><i class="fas fa-play"></i></div>
+                        </div>
+                        <div class="reel">
+                            <div class="reel-ph g3">
+                                <span class="ri">💜</span>
+                                <p class="rl">Reel XV Años<br><span style="color:rgba(255,255,255,.35)">Tu video aquí</span></p>
+                            </div>
+                            <div class="reel-play"><i class="fas fa-play"></i></div>
+                        </div>
+                        <div class="reel">
+                            <div class="reel-ph g6">
+                                <span class="ri">🍭</span>
+                                <p class="rl">Reel Dulces<br><span style="color:rgba(255,255,255,.35)">Tu video aquí</span></p>
+                            </div>
+                            <div class="reel-play"><i class="fas fa-play"></i></div>
+                        </div>
+                        <div class="reel">
+                            <div class="reel-ph g2">
+                                <span class="ri">🏢</span>
+                                <p class="rl">Reel Empresa<br><span style="color:rgba(255,255,255,.35)">Tu video aquí</span></p>
+                            </div>
+                            <div class="reel-play"><i class="fas fa-play"></i></div>
+                        </div>
+                    </div>
+                    <div class="soc-cta">
+                        <a href="https://www.tiktok.com/" target="_blank" class="tt-btn">
+                            <i class="fab fa-tiktok"></i> Seguirnos en TikTok
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PAQUETES -->
+<section class="sec pkg-bg">
+    <div class="wr">
+        <div style="text-align:center" data-a="up">
+            <span class="ey">Nuestros planes</span>
+            <h2 class="sh">El paquete <span class="g">perfecto</span> para ti</h2>
+            <p class="sp" style="max-width:520px;margin:1rem auto 0;text-align:center">Paquetes completos listos para tu evento. ¿Algo diferente? Escríbenos y lo personalizamos.</p>
+        </div>
+        <div class="pgg">
+            <div class="pk" data-a="up">
+                <span class="pkb">Básico</span><span class="pke">🎉</span>
+                <div class="pkn">Fiesta Básica</div>
+                <div class="pkp"><sup>$</sup>2,500<small> MXN</small></div>
+                <div class="pkd"></div>
+                <ul class="pkl">
+                    <li>3 horas de servicio</li><li>Palomitas saborizadas</li><li>Chicharrones preparados</li><li>Agua fresca</li><li>Decoración sencilla</li>
+                </ul>
+                <a href="https://wa.me/522216077468?text=Hola!%20Me%20interesa%20el%20paquete%20Fiesta%20B%C3%A1sica%20%F0%9F%8E%89" target="_blank" class="pkbtn">Contratar paquete</a>
+            </div>
+            <div class="pk hot" data-a="up" data-delay="100">
+                <span class="pkb">⭐ Más Popular</span><span class="pke">🎂</span>
+                <div class="pkn">Cumpleaños Premium</div>
+                <div class="pkp"><sup>$</sup>4,800<small> MXN</small></div>
+                <div class="pkd"></div>
+                <ul class="pkl">
+                    <li>4 horas de servicio</li><li>Carrito de dulces variados</li><li>Hot dogs</li><li>Palomitas saborizadas</li><li>Refrescos</li><li>Decoración temática</li><li>Mesa de cupcakes</li>
+                </ul>
+                <a href="https://wa.me/522216077468?text=Hola!%20Me%20interesa%20el%20paquete%20Cumplea%C3%B1os%20Premium%20%F0%9F%8E%82" target="_blank" class="pkbtn">Contratar paquete</a>
+            </div>
+            <div class="pk" data-a="up" data-delay="200">
+                <span class="pkb">Empresarial</span><span class="pke">🏢</span>
+                <div class="pkn">Empresarial Snack Bar</div>
+                <div class="pkp"><sup>$</sup>7,500<small> MXN</small></div>
+                <div class="pkd"></div>
+                <ul class="pkl">
+                    <li>5 horas de servicio</li><li>Botanas gourmet</li><li>Bebidas sin alcohol</li><li>Mix dulces mexicanos</li><li>Fruta con chamoy</li><li>Branding corporativo</li><li>Decoración ejecutiva</li>
+                </ul>
+                <a href="https://wa.me/522216077468?text=Hola!%20Me%20interesa%20el%20paquete%20Empresarial%20%F0%9F%8F%A2" target="_blank" class="pkbtn">Contratar paquete</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="sec cta-sec">
+    <div class="wr">
+        <div class="ctai" data-a="up">
+            <span class="ey">¿Listo para empezar?</span>
+            <h2 class="sh">Haz tu evento <span class="g">inolvidable</span></h2>
+            <p style="color:rgba(255,255,255,.45);margin-top:1rem;font-size:1rem;line-height:1.75">Escríbenos por WhatsApp para cotizar tu evento o síguenos en Instagram para ver más de nuestro trabajo.</p>
+            <div class="ctabtns">
+                <a href="https://wa.me/522216077468?text=Hola!%20Quiero%20cotizar%20un%20evento%20con%20Sa'Ore%20Snacks%20🎉" target="_blank" class="bwa"><i class="fab fa-whatsapp"></i> Escribir al 221 607 7468</a>
+                <a href="https://www.instagram.com/saore6/" target="_blank" class="big"><i class="fab fa-instagram"></i> Seguir en Instagram</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="fg">
+        <div class="fb">
+            <img src="logo.png" alt="Sa'Ore Snacks">
+            <p>Llevamos la magia de los snacks a tus eventos en Puebla y área metropolitana.</p>
+            <div class="fsl">
+                <a href="https://www.instagram.com/saore6/" target="_blank" class="ig"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/522216077468" target="_blank" class="wa"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" class="tt"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+        <div class="fc">
+            <h5>Navegación</h5>
+            <a href="index.html">Inicio</a>
+            <a href="paquetes.html">Paquetes</a>
+            <a href="#portfolio">Portafolio</a>
+            <a href="#resenas">Reseñas</a>
+            <a href="contact.html">Contacto</a>
+        </div>
+        <div class="fc">
+            <h5>Contacto</h5>
+            <a href="https://wa.me/522216077468" target="_blank"><i class="fab fa-whatsapp" style="margin-right:7px;color:#25d366"></i> 221 607 7468</a>
+            <a href="https://www.instagram.com/saore6/" target="_blank"><i class="fab fa-instagram" style="margin-right:7px;color:#dc2743"></i> @saore6</a>
+            <a href="#"><i class="fas fa-map-marker-alt" style="margin-right:7px;color:var(--pk)"></i> Puebla, México</a>
+        </div>
+    </div>
+    <div class="fbot"><p>© 2025 Sa'Ore Snacks · Todos los derechos reservados · Puebla, México</p></div>
+</footer>
+
+<a href="https://wa.me/522216077468?text=Hola!%20Quiero%20cotizar%20un%20evento%20🎉" class="wafab" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+// NAV
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('s',scrollY>60));
+
+// MOBILE MENU
+const mm=document.getElementById('mm');
+document.getElementById('hbg').onclick=()=>mm.classList.add('o');
+document.getElementById('mmc').onclick=()=>mm.classList.remove('o');
+document.getElementById('portLink').onclick=()=>mm.classList.remove('o');
+
+// ANIMATIONS
+const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+        if(e.isIntersecting) setTimeout(()=>e.target.classList.add('vis'),parseInt(e.target.dataset.delay||0));
+    });
+},{threshold:0.08});
+document.querySelectorAll('[data-a]').forEach(el=>obs.observe(el));
+
+// PORTFOLIO FILTER
+document.querySelectorAll('.ftab').forEach(btn=>{
+    btn.onclick=function(){
+        document.querySelectorAll('.ftab').forEach(b=>b.classList.remove('active'));
+        this.classList.add('active');
+        const f=this.dataset.filter;
+        document.querySelectorAll('.pcard').forEach(card=>{
+            if(f==='all'||card.dataset.cat===f){
+                card.style.display='block';
+                card.style.animation='none';
+                card.offsetHeight;
+                card.style.animation='';
+            } else {
+                card.style.display='none';
+            }
+        });
+    };
+});
+
+// SOCIAL TABS
+document.querySelectorAll('.stab').forEach(btn=>{
+    btn.onclick=function(){
+        document.querySelectorAll('.stab').forEach(b=>b.classList.remove('on'));
+        document.querySelectorAll('.spanel').forEach(p=>p.classList.remove('on'));
+        this.classList.add('on');
+        document.getElementById('tab-'+this.dataset.tab).classList.add('on');
+    };
+});
+</script>
+</body>
+</html>

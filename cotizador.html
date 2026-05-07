@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Sa’Ore snacks - Cotizador -->
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Sa’Ore snacks | Cotizador</title>
+  <meta name="description" content="Cotiza tu barra de snacks con paquetes o personalizado (horas, decoración, límite de snacks).">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.min.css">
+  <link rel="stylesheet" href="https://cdn.linearicons.com/free/1.0.0/icon-font.min.css">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css">
+
+  <style>
+    .snack-card{cursor:pointer;transition:transform .2s;height:100%}
+    .snack-card:hover{transform:scale(1.05)}
+    .snack-card img{width:100%;height:120px;object-fit:cover}
+    #barra-snacks{min-height:400px;border:2px dashed #ccc;padding:20px;border-radius:10px;background:#fafafa;max-height:520px;overflow-y:auto}
+    .snack-item{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:.9rem;background:#fff;padding:6px 10px;border-radius:5px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+    .snack-item button{border:none;background:none;color:#e53935;font-weight:bold;cursor:pointer}
+    .small-muted{font-size:.85rem;color:#6c757d}
+  </style>
+</head>
+
+<body data-spy="scroll" data-target="#navbar" class="static-layout">
+  <!-- NAVBAR -->
+  <nav id="header-navbar" class="navbar navbar-expand-lg py-4">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center text-white" href="index.html">
+        <h3 class="font-weight-bolder mb-0">Sa’Ore snacks</h3>
+      </a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar-nav-header">
+        <span class="lnr lnr-menu"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbar-nav-header">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="paquetes.html">Paquetes</a></li>
+          <li class="nav-item"><a class="nav-link active" href="cotizador.html">Cotizador</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contacto</a></li>
+          <li class="nav-item only-desktop"><a class="nav-link" id="side-nav-open" href="#"><span class="lnr lnr-menu"></span></a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="jumbotron jumbotron-single d-flex align-items-center" style="background-image: url(img/fiesta.jpeg)">
+    <div class="container text-center text-white">
+      <h1 class="display-2 mb-4">Cotizador</h1>
+      <p class="lead">Elige tu paquete, arma tu barra y recibe la cotización en WhatsApp</p>
+    </div>
+  </div>
+
+  <!-- COTIZADOR -->
+  <section id="cotizador" class="bg-white py-5">
+    <div class="container">
+      <div class="row">
+        <!-- Panel izquierdo -->
+        <div class="col-md-5 mb-4">
+          <h4 class="mb-3">🛒 Tu cotización</h4>
+
+          <!-- Selección de paquete -->
+          <div class="form-group">
+            <label><b>Selecciona tu paquete</b></label>
+            <select id="paqueteBase" class="form-control" required>
+              <option value="basico" data-precio="2500" data-duracion="3 horas" data-extras="Decoración sencilla" data-max="10">🎉 Fiesta Básica — $2,500 (Máx. 10 snacks)</option>
+              <option value="premium" data-precio="4800" data-duracion="4 horas" data-extras="Decoración temática, mesa de cupcakes" data-max="18">🎂 Cumpleaños Premium — $4,800 (Máx. 18 snacks)</option>
+              <option value="empresarial" data-precio="7500" data-duracion="5 horas" data-extras="Branding corporativo, decoración ejecutiva" data-max="25">🏢 Empresarial Snack Bar — $7,500 (Máx. 25 snacks)</option>
+              <option value="personalizado" data-precio="0" data-duracion="—" data-extras="—" data-max="12">✨ Personalizado — horas, decoración y límite exacto</option>
+            </select>
+          </div>
+
+          <!-- Panel personalizado (solo inputs visibles simples) -->
+          <div id="panelPersonalizado" class="card mb-3" style="display:none;">
+            <div class="card-body">
+              <div class="form-row">
+                <div class="form-group col-6">
+                  <label>Horas de servicio</label>
+                  <input type="number" id="pHoras" class="form-control" min="1" value="4" required>
+                  <small class="small-muted">Se cobrará por hora (definido internamente)</small>
+                </div>
+                <div class="form-group col-6">
+                  <label>Límite exacto de snacks</label>
+                  <input type="number" id="pMaxSnacks" class="form-control" min="1" value="12" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>¿Desea decoración?</label>
+                <select id="pDecoSiNo" class="form-control" required>
+                  <option value="">Selecciona…</option>
+                  <option value="no">No</option>
+                  <option value="si">Sí</option>
+                </select>
+              </div>
+
+              <div id="bloqueDecoracion" style="display:none;">
+                <div class="form-group">
+                  <label>Tipo de decoración</label>
+                  <select id="pDecoTipo" class="form-control" required>
+                    <option value="">Selecciona…</option>
+                    <option value="basica">Básica</option>
+                    <option value="tematica">Temática</option>
+                  </select>
+                </div>
+
+                <div class="form-group" id="bloqueTema" style="display:none;">
+                  <label>¿De qué es la decoración temática?</label>
+                  <input type="text" id="pTema" class="form-control" placeholder="Ej. flores, película, empresa…" required>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Resumen paquete -->
+          <div class="alert alert-secondary" id="resumenPaquete">
+            <p class="mb-1"><b>Paquete:</b> <span id="nombrePaquete"></span></p>
+            <p class="mb-1"><b>Duración:</b> <span id="duracionPaquete"></span></p>
+            <p class="mb-1"><b>Decoración:</b> <span id="extrasPaquete"></span></p>
+            <p class="mb-0"><b>Snacks permitidos:</b> <span id="maxSnacks"></span></p>
+          </div>
+
+          <h5 class="mb-2">Snacks seleccionados</h5>
+          <p class="small-muted mb-2" id="contadorSnacks">(0 seleccionados)</p>
+          <div id="barra-snacks">
+            <p class="text-muted">Selecciona snacks para verlos aquí</p>
+          </div>
+
+          <div class="form-group mt-3">
+            <label>Cantidad de invitados</label>
+            <input type="number" id="invitados" class="form-control" min="10" value="10" required>
+          </div>
+
+          <div class="alert alert-info mt-3">
+            <b>Total estimado:</b> $<span id="total">0</span> MXN
+          </div>
+          <button id="btnWhatsApp" class="btn btn-success btn-block btn-lg">
+            Enviar cotización por WhatsApp
+          </button>
+        </div>
+
+        <!-- Panel derecho: catálogo -->
+        <div class="col-md-7">
+          <h4 class="mb-3">🍫 Snacks disponibles</h4>
+          <div class="accordion" id="snacks-lista">
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- CONTACTO -->
+<section id="contacto" class="bg-fixed overlay" style="background-image: url(img/bg.jpg);">
+  <div class="container">
+    <div class="section-content" data-aos="fade-up">
+      <div class="row justify-content-center">
+        <div class="col-md-8 text-center text-white">
+          <h2 class="mb-2">📞 Contáctanos</h2>
+          <p>Déjanos tus datos y tu duda. Te respondemos muy pronto.</p>
+        </div>
+      </div>
+
+      <div class="row justify-content-center mt-4">
+        <div class="col-md-8">
+          <form id="contact-form" class="bg-light p-4 rounded shadow" method="post" action="contact_send.php" novalidate>
+            <!-- Honeypot anti-spam (dejar oculto) -->
+            <input type="text" name="empresa" id="empresa" style="display:none" tabindex="-1" autocomplete="off">
+
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label for="nombre" class="form-label">Nombre</label>
+                <input type="text" id="nombre" name="nombre" class="form-control" required>
+              </div>
+              <div class="form-group col-md-6">
+                <label for="apellidos" class="form-label">Apellidos</label>
+                <input type="text" id="apellidos" name="apellidos" class="form-control" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label for="telefono" class="form-label">Teléfono (opcional)</label>
+                <input type="tel" id="telefono" name="telefono" class="form-control" placeholder="+52 222 123 4567">
+              </div>
+              <div class="form-group col-md-6">
+                <label for="email" class="form-label">Correo (opcional)</label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="ejemplo@correo.com">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="mensaje" class="form-label">Mensaje o duda</label>
+              <textarea id="mensaje" name="mensaje" rows="4" class="form-control" required></textarea>
+            </div>
+
+            <p class="text-muted mb-2">* Debes proporcionar al menos **teléfono o correo**.</p>
+            <div class="text-center">
+              <button type="submit" class="btn btn-primary btn-lg">Enviar mensaje</button>
+            </div>
+
+            <div id="contact-status" class="mt-3 text-center" style="display:none;"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+// Validación mínima: al menos teléfono o correo
+document.getElementById('contact-form').addEventListener('submit', function(e){
+  const tel = document.getElementById('telefono').value.trim();
+  const mail = document.getElementById('email').value.trim();
+  const nombre = document.getElementById('nombre').value.trim();
+  const apellidos = document.getElementById('apellidos').value.trim();
+  const mensaje = document.getElementById('mensaje').value.trim();
+  const hp = document.getElementById('empresa').value.trim(); // honeypot
+
+  if (hp) { // bot
+    e.preventDefault();
+    return false;
+  }
+  if (!nombre || !apellidos || !mensaje) {
+    e.preventDefault();
+    alert('Completa nombre, apellidos y mensaje.');
+    return false;
+  }
+  if (!tel && !mail) {
+    e.preventDefault();
+    alert('Debes proporcionar al menos teléfono o correo.');
+    return false;
+  }
+});
+</script>
+
+
+  <!-- FOOTER -->
+  <footer class="mastfoot my-3">
+    <div class="inner container">
+      <p class="mx-auto text-center mb-0">© 2025 Sa’Ore snacks. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script src="vendor/bootstrap/bootstrap.min.js"></script>
+  <script src="js/cotizador.js"></script>
+</body>
+</html>

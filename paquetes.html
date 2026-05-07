@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Sa'Ore Snacks | Nuestros Paquetes</title>
+    <meta name="description" content="Conoce los paquetes de renta de carritos y barras de snacks de Sa'Ore. Fiesta Básica, Cumpleaños Premium y Empresarial Snack Bar.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --pink: #ff00cc;
+            --pink-light: #ff4de0;
+            --pink-dark: #cc0099;
+            --purple: #333399;
+            --purple-light: #5555cc;
+            --dark: #0d0d1a;
+            --dark-2: #1a1a2e;
+            --cream: #fff8fe;
+            --white: #ffffff;
+            --grad: linear-gradient(135deg, #333399, #ff00cc);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'DM Sans', sans-serif; background-color: var(--cream); color: var(--dark); overflow-x: hidden; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--dark); }
+        ::-webkit-scrollbar-thumb { background: var(--grad); border-radius: 3px; }
+
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 12px 0;
+            background: rgba(13,13,26,0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 4px 30px rgba(255,0,204,0.1);
+        }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; color: var(--white); text-decoration: none; letter-spacing: -1px; }
+        .logo span { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .logo-img { height: 52px; width: auto; display: block; filter: drop-shadow(0 0 12px rgba(255,0,204,.4)); transition: transform .3s; }
+        .logo-img:hover { transform: scale(1.05); }
+        .nav-links { display: flex; list-style: none; gap: 2.5rem; align-items: center; }
+        .nav-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--white); }
+        .nav-cta { background: var(--grad); color: var(--white) !important; padding: 10px 22px; border-radius: 50px; font-weight: 600 !important; }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 5px; }
+        .hamburger span { display: block; width: 25px; height: 2px; background: var(--white); border-radius: 2px; }
+
+        /* PAGE HERO */
+        .page-hero {
+            background: var(--dark);
+            padding: 140px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 70% 80% at 50% 50%, rgba(255,0,204,0.08), transparent 70%);
+        }
+        .page-hero .container { position: relative; z-index: 1; }
+        .page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 900; color: var(--white); letter-spacing: -2px; }
+        .page-hero h1 span { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .page-hero p { color: rgba(255,255,255,0.5); margin-top: 1rem; font-size: 1.1rem; }
+        .section-tag { display: inline-block; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; color: var(--pink); margin-bottom: 1rem; }
+
+        /* PACKAGES */
+        .section { padding: 6rem 0; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+        /* Comparison table style */
+        .pkg-intro { text-align: center; margin-bottom: 4rem; }
+        .pkg-intro h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 900; letter-spacing: -1px; }
+        .pkg-intro h2 span { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .pkg-intro p { color: #777; margin-top: 0.75rem; font-size: 1rem; }
+
+        .packages-wrapper {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .pkg {
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.07);
+            background: var(--white);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .pkg:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(255,0,204,0.1); }
+
+        .pkg.featured {
+            background: var(--dark);
+            border-color: transparent;
+            position: relative;
+            box-shadow: 0 30px 80px rgba(255,0,204,0.25);
+        }
+
+        .pkg-header {
+            padding: 2.5rem 2.5rem 2rem;
+            position: relative;
+        }
+
+        .pkg.featured .pkg-header {
+            background: var(--grad);
+        }
+
+        .popular-tag {
+            position: absolute;
+            top: 1.2rem;
+            right: 1.2rem;
+            background: rgba(255,255,255,0.25);
+            color: var(--white);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+
+        .pkg-emoji { font-size: 2.8rem; margin-bottom: 1rem; display: block; }
+
+        .pkg-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .pkg.featured .pkg-name { color: var(--white); }
+
+        .pkg-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--dark);
+            line-height: 1;
+        }
+
+        .pkg.featured .pkg-price { color: var(--white); }
+        .pkg-price .cur { font-size: 1.3rem; vertical-align: top; margin-top: 10px; display: inline-block; }
+        .pkg-price .mxn { font-size: 1rem; font-weight: 400; opacity: 0.6; }
+
+        .pkg-duration {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255,0,204,0.08);
+            color: var(--pink);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        .pkg.featured .pkg-duration { background: rgba(255,255,255,0.2); color: var(--white); }
+
+        .pkg-body { padding: 2rem 2.5rem; }
+
+        .pkg-section-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #aaa;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .pkg.featured .pkg-section-title { color: rgba(255,255,255,0.4); }
+
+        .pkg-items {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .pkg-items li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.92rem;
+            color: #555;
+        }
+
+        .pkg.featured .pkg-items li { color: rgba(255,255,255,0.75); }
+
+        .pkg-items li .check {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255,0,204,0.1), rgba(51,51,153,0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            color: var(--pink);
+            flex-shrink: 0;
+        }
+
+        .pkg.featured .pkg-items li .check { background: rgba(255,255,255,0.15); color: var(--white); }
+
+        .pkg-divider { height: 1px; background: rgba(0,0,0,0.06); margin: 1.5rem 0; }
+        .pkg.featured .pkg-divider { background: rgba(255,255,255,0.1); }
+
+        .pkg-extras {
+            background: rgba(255,0,204,0.05);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .pkg.featured .pkg-extras { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.7); }
+        .pkg-extras strong { color: var(--dark); display: block; margin-bottom: 0.3rem; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        .pkg.featured .pkg-extras strong { color: rgba(255,255,255,0.9); }
+
+        .pkg-btn {
+            display: block;
+            text-align: center;
+            padding: 15px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .pkg:not(.featured) .pkg-btn {
+            background: linear-gradient(135deg, rgba(255,0,204,0.1), rgba(51,51,153,0.1));
+            color: var(--purple);
+            border: 1px solid rgba(255,0,204,0.2);
+        }
+
+        .pkg:not(.featured) .pkg-btn:hover { background: var(--grad); color: var(--white); border-color: transparent; }
+
+        .pkg.featured .pkg-btn { background: var(--white); color: var(--pink-dark); }
+        .pkg.featured .pkg-btn:hover { opacity: 0.92; transform: scale(1.02); }
+
+        /* Custom CTA */
+        .custom-section {
+            background: var(--dark);
+            border-radius: 28px;
+            padding: 4rem;
+            margin-top: 3rem;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .custom-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,0,204,0.12), transparent 70%);
+        }
+
+        .custom-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--white);
+            position: relative;
+        }
+
+        .custom-section h3 span { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .custom-section p { color: rgba(255,255,255,0.5); margin-top: 0.5rem; font-size: 0.95rem; position: relative; }
+
+        .custom-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--grad);
+            color: var(--white);
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: all 0.3s;
+            box-shadow: 0 8px 30px rgba(255,0,204,0.4);
+            position: relative;
+        }
+
+        .custom-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(255,0,204,0.5); }
+
+        /* FOOTER */
+        footer { background: #080812; padding: 3rem 0 2rem; border-top: 1px solid rgba(255,255,255,0.05); }
+        .footer-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
+        .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; color: var(--white); }
+        .footer-logo span { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .footer-copy { color: rgba(255,255,255,0.3); font-size: 0.85rem; }
+        .footer-socials { display: flex; gap: 1rem; }
+        .footer-socials a { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.85rem; transition: all 0.3s; }
+        .footer-socials a:hover { background: var(--grad); border-color: transparent; color: var(--white); transform: translateY(-2px); }
+
+        [data-anim] { opacity: 0; transition: opacity 0.7s ease, transform 0.7s ease; }
+        [data-anim="up"] { transform: translateY(40px); }
+        [data-anim].visible { opacity: 1; transform: none; }
+
+        .mobile-menu { display: none; position: fixed; inset: 0; z-index: 999; background: var(--dark); flex-direction: column; align-items: center; justify-content: center; gap: 2rem; }
+        .mobile-menu.open { display: flex; }
+        .mobile-menu a { color: var(--white); text-decoration: none; font-size: 1.8rem; font-family: 'Playfair Display', serif; font-weight: 700; }
+        .mobile-close { position: absolute; top: 1.5rem; right: 1.5rem; background: none; border: none; color: var(--white); font-size: 1.5rem; cursor: pointer; }
+
+        @media (max-width: 900px) {
+            .packages-wrapper { grid-template-columns: 1fr; max-width: 460px; margin: 0 auto; }
+            .custom-section { flex-direction: column; text-align: center; padding: 3rem 2rem; }
+        }
+        @media (max-width: 600px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="index.html"><img src="logo.png" alt="Sa'Ore Snacks" class="logo-img"></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="paquetes.html" class="active">Paquetes</a></li>
+                <li><a href="index.html#portfolio" id="portLink">Portafolio</a></li>
+                <li><a href="contact.html">Contacto</a></li>
+                <li><a href="https://wa.me/522216077468?text=Hola!%20Quiero%20cotizar%20un%20paquete%20de%20Sa'Ore%20Snacks%20%F0%9F%8E%89" class="nav-cta">Cotizar ahora</a></li>
+            </ul>
+            <div class="hamburger" id="menuBtn"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-close" id="closeMenu"><i class="fas fa-times"></i></button>
+        <a href="index.html">Inicio</a>
+        <a href="paquetes.html">Paquetes</a>
+        <a href="https://wa.me/522216077468?text=Hola!%20Quiero%20cotizar%20un%20paquete%20de%20Sa'Ore%20Snacks%20%F0%9F%8E%89">Cotizador</a>
+        <a href="contact.html">Contacto</a>
+    </div>
+
+    <div class="page-hero">
+        <div class="container">
+            <span class="section-tag">Lo que ofrecemos</span>
+            <h1>Nuestros <span>Paquetes</span></h1>
+            <p>Elige el que mejor se adapte a tu evento, o arma el tuyo con el cotizador</p>
+        </div>
+    </div>
+
+    <section class="section" style="background: var(--cream);">
+        <div class="container">
+            <div class="pkg-intro" data-anim="up">
+                <span class="section-tag">Planes disponibles</span>
+                <h2>El <span>paquete perfecto</span> para cada ocasión</h2>
+                <p>Desde fiestas pequeñas hasta eventos empresariales, tenemos algo para ti</p>
+            </div>
+
+            <div class="packages-wrapper">
+
+                <!-- Básico -->
+                <div class="pkg" data-anim="up">
+                    <div class="pkg-header">
+                        <span class="pkg-emoji">🎉</span>
+                        <div class="pkg-name">Fiesta Básica</div>
+                        <div class="pkg-price"><span class="cur">$</span>2,500<span class="mxn"> MXN</span></div>
+                        <div class="pkg-duration"><i class="fas fa-clock"></i> 3 horas de servicio</div>
+                    </div>
+                    <div class="pkg-body">
+                        <div class="pkg-section-title">Incluye</div>
+                        <ul class="pkg-items">
+                            <li><span class="check">✓</span> Palomitas saborizadas</li>
+                            <li><span class="check">✓</span> Chicharrones preparados</li>
+                            <li><span class="check">✓</span> Agua fresca variada</li>
+                        </ul>
+                        <div class="pkg-divider"></div>
+                        <div class="pkg-extras">
+                            <strong>🎨 Extras incluidos</strong>
+                            Decoración sencilla y presentación básica del carrito
+                        </div>
+                        <a href="https://wa.me/522216077468?text=Hola!%20Quiero%20cotizar%20un%20paquete%20de%20Sa'Ore%20Snacks%20%F0%9F%8E%89" class="pkg-btn">Personalizar paquete</a>
+                    </div>
+                </div>
+
+                <!-- Premium -->
+                <div class="pkg featured" data-anim="up" data-delay="100">
+                    <div class="pkg-header">
+                        <span class="popular-tag">⭐ Más Popular</span>
+                        <span class="pkg-emoji">🎂</span>
+                        <div class="pkg-name">Cumpleaños Premium</div>
+                        <div class="pkg-price"><span class="cur">$</span>4,800<span class="mxn"> MXN</span></div>
+                        <div class="pkg-duration"><i class="fas fa-clock"></i> 4 horas de servicio</div>
+                    </div>
+                    <div class="pkg-body">
+                        <div class="pkg-section-title">Incluye</div>
+                        <ul class="pkg-items">
+                            <li><span class="check">✓</span> Carrito de dulces variados</li>
+                            <li><span class="check">✓</span> Hot dogs personalizados</li>
+                            <li><span class="check">✓</span> Palomitas saborizadas</li>
+                            <li><span class="check">✓</span> Refrescos variados</li>
+                        </ul>
+                        <div class="pkg-divider"></div>
+                        <div class="pkg-extras">
+                            <strong>🎨 Extras incluidos</strong>
+                            Decoración temática completa + mesa de cupcakes
+                        </div>
+                        <a href="https://wa.me/522216077468?text=Hola!%20Quiero%20cotizar%20un%20paquete%20de%20Sa'Ore%20Snacks%20%F0%9F%8E%89" class="pkg-btn">Personalizar paquete</a>
+                    </div>
+                </div>
+
+                <!-- Empresarial -->
+                <div class="pkg" data-anim="up" data-delay="200">
+                    <div class="pkg-header">
+                        <span class="pkg-emoji">🏢</span>
+                        <div class="pkg-name">Empresarial Snack Bar</div>
+                        <div class="pkg-price"><span class="cur">$</span>7,500<span class="mxn"> MXN</span></div>
+                        <div class="pkg-duration"><i class="fas fa-clock"></i> 5 horas de servicio</div>
+                    </div>
+                    <div class="pkg-body">
+                        <div class="pkg-section-title">Incluye</div>
+                        <ul class="pkg-items">
+                            <li><span class="check">✓</span> Barra de botanas gourmet</li>
+                            <li><span class="check">✓</span> Bebidas sin alcohol</li>
+                            <li><span class="check">✓</span> Mix dulces mexicanos e internacionales</li>
+                            <li><span class="check">✓</span> Fruta fresca con chamoy</li>
+                        </ul>
+                        <div class="pkg-divider"></div>
+                        <div class="pkg-extras">
+                            <strong>🎨 Extras incluidos</strong>
+                            Branding corporativo + decoración ejecutiva premium
+                        </div>
+                        <a href="https://wa.me/522216077468?text=Hola!%20Quiero%20cotizar%20un%20paquete%20de%20Sa'Ore%20Snacks%20%F0%9F%8E%89" class="pkg-btn">Personalizar paquete</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Custom CTA -->
+            <div class="custom-section" data-anim="up">
+                <div>
+                    <h3>¿Quieres algo <span>diferente?</span></h3>
+                    <p>Arma tu propio paquete con el cotizador y recibe tu cotización por WhatsApp al instante.</p>
+                </div>
+                <a href="https://wa.me/522216077468?text=Hola!%20Quiero%20cotizar%20un%20paquete%20de%20Sa'Ore%20Snacks%20%F0%9F%8E%89" class="custom-btn">
+                    <i class="fas fa-calculator"></i> Ir al Cotizador
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-inner">
+            <img src="logo.png" alt="Sa'Ore Snacks" style="height:48px;filter:drop-shadow(0 0 10px rgba(255,0,204,.3))">
+            <p class="footer-copy">© 2025 Sa'Ore Snacks · Todos los derechos reservados</p>
+            <div class="footer-socials">
+                <a href="https://www.instagram.com/saore6/" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://wa.me/522216077468" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('menuBtn').addEventListener('click', () => document.getElementById('mobileMenu').classList.add('open'));
+        document.getElementById('closeMenu').addEventListener('click', () => document.getElementById('mobileMenu').classList.remove('open'));
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => entry.target.classList.add('visible'), parseInt(entry.target.dataset.delay || 0));
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('[data-anim]').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
